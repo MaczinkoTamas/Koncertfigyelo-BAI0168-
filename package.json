@@ -1,0 +1,1 @@
+{"description":"Magyarországi koncerteket gyűjtő és kereshetővé tevő webalkalmazás prototípus","engines":{"node":">=18"},"main":"server.js","name":"koncertfigyelo","private":true,"scripts":{"smoke":"node tests/smoke-test.js","start":"node server.js"},"version":"1.0.0"}

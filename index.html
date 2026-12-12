@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koncertfigyelő</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f1fb;--card:#fff;--tx:#1a1530;--mu:#6a6684;--bd:#e0dcf0;--ac:#5b3df5;--act:#fff;--hero:#1b1340;--herot:#f6f3ff;
+--fd:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--fb:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100d1f;--card:#1a1630;--tx:#f1eefc;--mu:#9a95b8;--bd:#2b2547;--ac:#8f7bff;--act:#120c33;--hero:#241a52}}
+:root[data-theme="dark"]{--bg:#100d1f;--card:#1a1630;--tx:#f1eefc;--mu:#9a95b8;--bd:#2b2547;--ac:#8f7bff;--act:#120c33;--hero:#241a52}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 var(--fb)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+nav{display:flex;gap:6px 18px;align-items:center;padding:14px 18px;flex-wrap:wrap;max-width:880px;margin:0 auto}
+nav .logo{font:800 20px var(--fd);margin-right:auto;letter-spacing:-.01em}
+nav a{cursor:pointer;color:var(--tx);font-weight:500;padding:4px 0;border-bottom:2px solid transparent}
+nav a.cur{border-color:var(--ac)}
+.badge{background:#e5484d;color:#fff;border-radius:99px;padding:0 7px;font-size:12px;margin-left:4px}
+main{max-width:880px;margin:0 auto;padding:0 18px 40px}
+.hero{background:var(--hero);color:var(--herot);border-radius:22px;padding:28px 24px;margin-bottom:22px}
+.hero h1{font:800 clamp(32px,7vw,52px)/1.02 var(--fd);margin:0 0 10px;letter-spacing:-.02em}
+.hero p{margin:0;max-width:46ch;opacity:.85}
+.nx{display:inline-block;margin-top:16px;background:#ffc23d;color:#2a1d00;border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
+h2{font:800 26px var(--fd);margin:26px 0 12px;letter-spacing:-.01em}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;align-items:center;scrollbar-width:none;-ms-overflow-style:none}
+.filters::-webkit-scrollbar{display:none}
+.filters.wrap{flex-wrap:wrap;overflow:visible}
+.filters.wrap select{max-width:100%}
+.chip{flex:none;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 14px;font:500 14px var(--fb);cursor:pointer}
+.chip.on{background:var(--g,var(--ac));border-color:var(--g,var(--ac));color:var(--gt,#fff)}
+select{flex:none;padding:7px 12px;border:1.5px solid var(--bd);border-radius:99px;background:var(--card);color:var(--tx);font:500 14px var(--fb)}
+.tk{position:relative;display:flex;background:var(--card);border:1px solid var(--bd);border-radius:16px;margin-bottom:14px;overflow:hidden;--sw:92px}
+.tk::before,.tk::after{content:"";position:absolute;left:calc(var(--sw) - 9px);width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--bd)}
+.tk::before{top:-10px}.tk::after{bottom:-10px}
+.st{width:var(--sw);flex:none;background:var(--g);color:var(--gt);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;text-align:center;line-height:1.1}
+.st b{font:800 40px/1 var(--fd)}
+.st span{font-size:13px;font-weight:500}.st .hr{margin-top:6px;font-weight:700}
+.bd{flex:1;min-width:0;padding:14px 16px 14px 20px;border-left:2px dashed var(--bd)}
+.bd h3{font:800 21px/1.15 var(--fd);margin:0}
+.ti{margin:2px 0 6px;color:var(--mu)}
+.lo{margin:0;font-size:14px}
+.tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--g);border:1.5px solid var(--g);border-radius:6px;padding:0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btn{background:var(--card);color:var(--tx);border:1.5px solid var(--bd);border-radius:10px;padding:7px 13px;font:500 14px var(--fb);cursor:pointer;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.95)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--act);font-weight:700}
+.btn.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.btn.heart.on{background:#e5484d;border-color:#e5484d;color:#fff}
+.lnk{font-size:13px;color:var(--mu)}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;max-width:400px}
+form{display:grid;gap:12px}
+input{padding:10px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+.err{color:#e5484d}.ok{color:#2a9d5c}.mu{color:var(--mu)}
+.alert{background:#ffc23d;color:#2a1d00;border-radius:14px;padding:12px 16px;margin-bottom:12px;font-weight:500}
+.foot{margin-top:30px;font-size:13px;color:var(--mu);max-width:60ch}
+@media (max-width:480px){.tk{--sw:78px}.st b{font-size:32px}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+var MEM={};
+function ls(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r?JSON.parse(r):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){if(v===undefined)return MEM[k]||null;MEM[k]=v}}
+var GC={Rock:["#e5484d","#fff"],Pop:["#e93d82","#fff"],Jazz:["#3e63dd","#fff"],Elektronikus:["#0d9488","#fff"],Hiphop:["#ffc23d","#2a1d00"],Klasszikus:["#8e4ec6","#fff"],"Népzene":["#5b8c2a","#fff"]};
+
+var CON = [];
+var view="list",fc="",fg="",fq="",fv="",lim=40,loading=true,updating=false,msg="",user=ls("kf_session");
+var TZ="Europe/Budapest",STEP=40;
+function P(d){var o={};new Intl.DateTimeFormat("hu-HU",{timeZone:TZ,weekday:"long",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(function(x){o[x.type]=x.value});return o}
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(d){return d.toLocaleString("hu-HU",{timeZone:TZ,year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"})}
+function rel(d){var h=Math.round((d-Date.now())/36e5);return h<24?h+" óra múlva":Math.round(h/24)+" nap múlva"}
+function sv(){return(user&&ls("kf_saved_"+user))||{}}
+function due(){var s=sv(),now=Date.now();return CON.filter(function(c){var x=s[c.id],t=c.date-now;return x&&x.f&&t>0&&t<48*36e5})}
+function gcal(c){var p=function(d){return d.toISOString().replace(/[-:]|\.\d{3}/g,"")};return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(c.artist+" – "+c.title)+"&dates="+p(c.date)+"/"+p(new Date(c.date.getTime()+3*36e5))+"&location="+encodeURIComponent(c.venue+", "+c.city)}
+function nav(){var n=user?due().length:0;var l=function(v,t){return'<a data-v="'+v+'" class="'+(view==v?"cur":"")+'">'+t+'</a>'};document.getElementById("nav").innerHTML='<span class="logo">🎵 Koncertfigyelő</span>'+l("list","Koncertek")+(user?l("my","Saját lista"+(n?'<span class="badge">'+n+'</span>':""))+'<a data-v="out">Kilépés ('+esc(user)+')</a>':l("login","Belépés")+l("register","Regisztráció"))}
+
+// Kártya generálása: csak Jegyvásárlás, Szívezés (ha be van lépve) és Google Naptár
+function card(c){var s=sv()[c.id]||{},g=GC[c.genre]||["#5b3df5","#fff"],d=c.date,p=P(d),yr=new Date().getFullYear();
+var b='<div class="row"><a class="btn pri" href="'+esc(c.url)+'" target="_blank" rel="noopener">Jegyvásárlás</a>';
+if(user)b+='<button class="btn heart '+(s.f?"on":"")+'" data-f="'+c.id+'" aria-label="Kedvenc" aria-pressed="'+!!s.f+'">'+(s.f?"♥":"♡")+'</button>';
+b+='<a class="lnk" href="'+esc(gcal(c))+'" target="_blank" rel="noopener">Google Naptár</a></div>';
+return'<article class="tk" style="--g:'+g[0]+';--gt:'+g[1]+'"><div class="st"><span>'+p.weekday+'</span><b>'+parseInt(p.day)+'</b><span>'+p.month+(+p.year!=yr?" "+p.year:"")+'</span><span class="hr">'+p.hour+':'+p.minute+'</span></div><div class="bd"><h3>'+esc(c.artist)+'</h3><p class="ti">'+esc(c.title)+'</p><p class="lo">📍 '+esc([c.venue&&c.venue!=c.city?c.venue:"",c.city].filter(Boolean).join(", ")||"Helyszín hamarosan")+'</p><span class="tag">'+esc(c.genre)+'</span>'+b+'</div></article>'}
+
+function render(){nav();var h="";
+if(view=="list"){
+  var venues=[];CON.forEach(function(c){if((!fc||c.city==fc)&&c.venue&&venues.indexOf(c.venue)<0)venues.push(c.venue)});venues.sort(function(a,b){return a.localeCompare(b,"hu")});
+  if(fv&&venues.indexOf(fv)<0)fv="";
+  var cities=[];CON.forEach(function(c){if(c.city&&cities.indexOf(c.city)<0)cities.push(c.city)});cities.sort();
+  if(CON.length>0){
+    var nx=CON[0];
+    h+='<section class="hero"><h1>Ki lép fel nálad?</h1><p>Koncertek országszerte, egy helyen. Jelöld meg, amelyik érdekel, és időben szólunk, mielőtt kezdődik.</p><span class="nx">Legközelebb: '+esc(nx.artist)+', '+esc(nx.city)+' – '+rel(nx.date)+'</span></section>';
+  } else {
+    h+='<section class="hero"><h1>Koncertek keresése...</h1><p>A helyi API szerver épp begyűjti a magyarországi eseményeket.</p></section>';
+  }
+  h+='<div class="filters"><button class="chip '+(fg?"":"on")+'" data-g="">Minden műfaj</button>'+Object.keys(GC).map(function(k){return'<button class="chip '+(fg==k?"on":"")+'" style="--g:'+GC[k][0]+';--gt:'+GC[k][1]+'" data-g="'+k+'">'+k+'</button>'}).join("")+'</div><div class="filters wrap"><select id="fc" aria-label="Város"><option value="">Egész ország</option>'+cities.map(function(x){return'<option'+(x==fc?" selected":"")+'>'+x+'</option>'}).join("")+'</select><select id="fv" aria-label="Helyszín"><option value="">Minden helyszín</option>'+venues.map(function(x){return'<option value="'+esc(x)+'"'+(x==fv?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select><input id="q" type="search" aria-label="Keresés" placeholder="Keresés: előadó, helyszín…" value="'+esc(fq)+'" style="flex:1;min-width:200px;border-radius:99px"></div>';
+  var q=fq.toLowerCase();
+  var l=CON.filter(function(c){return(!fc||c.city==fc)&&(!fv||c.venue==fv)&&(!fg||c.genre==fg)&&(!q||(c.artist+" "+c.venue+" "+c.city).toLowerCase().indexOf(q)>=0)});
+  h+='<p class="mu">'+l.length+' koncert'+(updating?' · a lista még töltődik, újabbak jelennek meg…':'')+'</p>';
+  h+=l.length?l.slice(0,lim).map(card).join(""):'<p class="mu">'+(loading?"Betöltés…":updating?"Még gyűjtjük a koncerteket, pár másodperc múlva frissül.":"Erre a szűrésre nincs koncert, vagy a szerver még nem küldött adatot.")+'</p>';
+  if(l.length>lim)h+='<div class="row"><button class="btn pri" data-more="1">További '+Math.min(STEP,l.length-lim)+' koncert ('+(l.length-lim)+' van hátra)</button></div>';
+  if(!user)h+='<p class="mu">A kedvencekhez <a data-v="login" style="cursor:pointer;color:var(--ac)">jelentkezz be</a>.</p>'
+}
+else if(view=="my"){var s=sv(),n=due();h+='<h2>Hamarosan</h2>'+(n.length?n.map(function(c){return'<div class="alert">'+esc(c.artist)+' – '+esc(c.title)+', '+esc(c.city)+': '+fmt(c.date)+' ('+rel(c.date)+')</div>'}).join(""):'<p class="mu">A következő 48 órában nincs mentett koncerted. Ha lesz, itt szólunk.</p>');
+var m=CON.filter(function(c){return s[c.id]&&s[c.id].f});h+='<h2>Mentett koncertek</h2>'+(m.length?m.map(card).join(""):'<p class="mu">Még nincs mentett koncerted. A koncertek listáján jelöld meg a szívvel, amelyik tetszik.</p>')}
+else if(view=="login"){h+='<h2>Belépés</h2><div class="box">'+(msg?'<p class="'+(msg[0]=="!"?"err":"ok")+'">'+esc(msg.slice(1))+'</p>':"")+'<form id="lf"><input id="u" placeholder="Felhasználónév" autocomplete="username" required><input id="p" type="password" placeholder="Jelszó" autocomplete="current-password" required><button class="btn pri">Belépés</button></form></div>'}
+else if(view=="register"){h+='<h2>Fiók létrehozása</h2><div class="box">'+(msg?'<p class="err">'+esc(msg.slice(1))+'</p>':"")+'<form id="rf"><input id="u" placeholder="Felhasználónév" minlength="3" required><input id="e" type="email" placeholder="Email-cím" required><input id="p" type="password" placeholder="Jelszó (legalább 8 karakter)" minlength="8" required><button class="btn pri">Fiók létrehozása</button></form></div>'}
+h+='<p class="foot">Az adatokat a saját Node.js szervered gyűjti a jegy.hu és néhány klub oldaláról. Az időpontok magyar idő szerint értendők.</p>';
+document.getElementById("app").innerHTML=h}
+
+function go(v,m){view=v;msg=m||"";render()}
+function hash(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
+function toggle(id,k){var s=sv();s[id]=s[id]||{};s[id][k]=!s[id][k];if(!s[id].f)delete s[id];ls("kf_saved_"+user,s);render()}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-v],[data-f],[data-g],[data-more]");if(!t)return;var d=t.dataset;if(d.v){if(d.v=="out"){user=null;ls("kf_session",null);go("list")}else go(d.v)}else if(d.f)toggle(+d.f,"f");else if(d.more){lim+=STEP;render()}else if(d.g!==undefined){fg=d.g;lim=STEP;render()}});
+document.addEventListener("change",function(e){if(e.target.id=="fc"){fc=e.target.value;fv="";lim=STEP;render()}else if(e.target.id=="fv"){fv=e.target.value;lim=STEP;render()}});
+document.addEventListener("input",function(e){if(e.target.id=="q"){fq=e.target.value;lim=STEP;var pos=e.target.selectionStart;render();var n=document.getElementById("q");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}}});
+document.addEventListener("submit",function(e){e.preventDefault();var us=ls("kf_users")||{},u=document.getElementById("u").value.trim(),p=document.getElementById("p").value;
+if(e.target.id=="rf"){var em=document.getElementById("e").value.trim().toLowerCase();if(us[u])return go("register","!Ez a felhasználónév foglalt, válassz másikat.");for(var k in us)if(us[k].email==em)return go("register","!Ezzel az email-címmel már van fiók.");hash(p).then(function(h){us[u]={email:em,h:h};ls("kf_users",us);go("login","ASikeres regisztráció. Jelentkezz be!")})}
+else hash(p).then(function(h){if(us[u]&&us[u].h==h){user=u;ls("kf_session",u);go("list")}else go("login","!Hibás felhasználónév vagy jelszó.")})});
+
+render();
+
+// Saját helyi API meghívása (a szerver a háttérben gyűjt, addig részeredményt ad)
+var API=(location.hostname=="localhost"&&location.port=="3000")?"":"http://localhost:3000";
+async function fetchConcerts() {
+  var again=false;
+  try {
+    var response = await fetch(API+"/api/concerts");
+    var data = await response.json();
+    var list = Array.isArray(data) ? data : data.concerts;
+    updating = !!data.updating;
+    CON = list.map(function(c) {
+      return { id: c.id, title: c.title, artist: c.artist, city: c.city, venue: c.venue, genre: c.genre, date: new Date(c.date), url: c.url };
+    }).filter(function(c){return !isNaN(c.date)});
+    loading = false;
+    again = updating;
+    if(!(document.activeElement&&document.activeElement.id=="q"))render();
+  } catch (err) {
+    console.error("Nem sikerült elérni a helyi API szervert (fut a node server.js?):", err);
+    loading = false; again = true; render();
+  }
+  if(again)setTimeout(fetchConcerts,8000);
+}
+
+fetchConcerts();
+</script>
+</body>
+</html>
